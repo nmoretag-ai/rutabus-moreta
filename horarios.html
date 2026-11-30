@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RutaBus - Horarios</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f9;
+      color: #1f2937;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background-color: #16243d;
+      color: #ffffff;
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      text-decoration: none;
+      color: #ffffff;
+    }
+    .logo span {
+      color: #e67e22;
+    }
+    nav {
+      display: flex;
+      gap: 24px;
+    }
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover,
+    nav a.active {
+      color: #ffffff;
+      font-weight: 700;
+    }
+    main {
+      flex: 1;
+      max-width: 960px;
+      width: 100%;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+    .card {
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 28px 32px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.55rem;
+      color: #16243d;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      color: #64748b;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background-color: #ffffff;
+      color: #1f2937;
+    }
+    button {
+      background-color: #e67e22;
+      color: #ffffff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    button:hover {
+      background-color: #d35400;
+    }
+    .result-box {
+      margin-top: 22px;
+      padding: 16px 18px;
+      background-color: #fff7ed;
+      border-left: 4px solid #e67e22;
+      border-radius: 4px;
+    }
+    .result-title {
+      font-weight: 700;
+      color: #16243d;
+      margin-bottom: 4px;
+    }
+    .result-detail {
+      color: #475569;
+      font-size: 0.92rem;
+    }
+    footer {
+      background-color: #16243d;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 14px 20px;
+      font-size: 0.85rem;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Ruta<span>Bus</span></a>
+    <nav>
+      <a href="index.html">Rutas</a>
+      <a href="horarios.html" class="active">Horarios</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h1>Consulta tu horario</h1>
+      <p class="subtitle">Elige la ruta y el día que necesitas.</p>
+
+      <form id="schedule-form">
+        <div class="form-row">
+          <div>
+            <label for="ruta">Ruta</label>
+            <select id="ruta" name="ruta">
+              <option value="ruta1">Ruta 1 – Campus a Centro</option>
+              <option value="ruta2">Ruta 2 – Campus a Terminal</option>
+              <option value="ruta3">Ruta 3 – Campus a Mercado</option>
+            </select>
+          </div>
+          <div>
+            <label for="dia">Día</label>
+            <select id="dia" name="dia">
+              <option value="Lunes">Lunes</option>
+              <option value="Martes">Martes</option>
+              <option value="Miércoles">Miércoles</option>
+              <option value="Jueves">Jueves</option>
+              <option value="Viernes">Viernes</option>
+              <option value="Sábado">Sábado</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit">Ver horario</button>
+      </form>
+
+      <div class="result-box" id="resultado">
+        <div class="result-title" id="res-titulo">Ruta 1 · Campus – Centro</div>
+        <div class="result-detail" id="res-detalle">Sale a las 06:30 y llega a las 07:15.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    RutaBus · Prototipo del taller de Control de versiones
+  </footer>
+
+  <script>
+    const rutas = {
+      ruta1: { nombre: "Ruta 1 · Campus – Centro", sale: "06:30", llega: "07:15", sabado: false },
+      ruta2: { nombre: "Ruta 2 · Campus – Terminal", sale: "07:00", llega: "07:50", sabado: false },
+      ruta3: { nombre: "Ruta 3 · Campus – Mercado", sale: "08:00", llega: "08:40", sabado: true }
+    };
+
+    document.getElementById("schedule-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const rutaKey = document.getElementById("ruta").value;
+      const dia = document.getElementById("dia").value;
+      const info = rutas[rutaKey];
+
+      document.getElementById("res-titulo").textContent = info.nombre;
+      if (dia === "Sábado" && !info.sabado) {
+        document.getElementById("res-detalle").textContent = "Esta ruta solo opera de lunes a viernes.";
+      } else {
+        document.getElementById("res-detalle").textContent =
+          `Día ${dia}: sale a las ${info.sale} y llega a las ${info.llega}.`;
+      }
+    });
+  </script>
+</body>
+</html>
